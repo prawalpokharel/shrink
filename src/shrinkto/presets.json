@@ -1,0 +1,142 @@
+{
+  "_about": "Upload limits per platform. 'limits' maps a file kind (video, image, audio, pdf) to a size, with 'default' for everything else. Sizes are read as decimal (1 MB = 1,000,000 bytes), the cautious reading. 'verified' is the date the source page was last read. 'confirmed' is false when the platform's own help pages do not state the number.",
+  "presets": {
+    "discord": {
+      "label": "Discord (free)",
+      "limits": {
+        "default": "20 MB"
+      },
+      "verified": "2026-12-04",
+      "source": "https://support.discord.com/hc/en-us/articles/25444343291031",
+      "confirmed": true,
+      "note": "Raised from 10 MB to 20 MB in August 2026. An older Discord page (Account Caps) still shows 10 MB. The help page refuses automated readers (HTTP 403). The figure was read from the help centre's own data feed for the same article."
+    },
+    "discord-nitro-basic": {
+      "label": "Discord Nitro Basic",
+      "limits": {
+        "default": "50 MB"
+      },
+      "verified": "2026-12-04",
+      "source": "https://support.discord.com/hc/en-us/articles/25444343291031",
+      "confirmed": true
+    },
+    "discord-nitro": {
+      "label": "Discord Nitro",
+      "limits": {
+        "default": "1 GB"
+      },
+      "verified": "2026-12-04",
+      "source": "https://support.discord.com/hc/en-us/articles/25444343291031",
+      "confirmed": true
+    },
+    "whatsapp": {
+      "label": "WhatsApp",
+      "limits": {
+        "default": "64 MB",
+        "pdf": "2 GB"
+      },
+      "verified": "2026-12-04",
+      "source": "https://faq.whatsapp.com/823886715479103/",
+      "confirmed": true,
+      "note": "Videos sent as media: 64 MB (the same page also mentions 100 MB at 720p on fast connections, so 64 MB is the safe figure). WhatsApp states no size limit for photos. Files sent as documents can be up to 2 GB (https://faq.whatsapp.com/453914586839706/)."
+    },
+    "email": {
+      "label": "Email (Gmail, Outlook, Yahoo)",
+      "limits": {
+        "default": "25 MB"
+      },
+      "verified": "2026-12-04",
+      "source": "https://support.google.com/mail/answer/6584",
+      "confirmed": true,
+      "note": "Gmail, Outlook.com and Yahoo Mail all state 25 MB. The limit covers the whole message, and email encoding adds about a third, so some servers reject files well under 25 MB. Use 'email-safe' if a message bounces."
+    },
+    "email-safe": {
+      "label": "Email (safe for any provider)",
+      "limits": {
+        "default": "15 MB"
+      },
+      "verified": "2026-12-04",
+      "source": "https://support.apple.com/en-us/102198",
+      "confirmed": false,
+      "note": "Not a published limit. iCloud Mail allows 20 MB per message, the lowest of the big providers, and encoding adds about a third. 15 MB of file fits under that."
+    },
+    "icloud": {
+      "label": "iCloud Mail",
+      "limits": {
+        "default": "20 MB"
+      },
+      "verified": "2026-12-04",
+      "source": "https://support.apple.com/en-us/102198",
+      "confirmed": true,
+      "note": "20 MB per message, or up to 5 GB with Mail Drop turned on."
+    },
+    "telegram": {
+      "label": "Telegram",
+      "limits": {
+        "default": "2 GB"
+      },
+      "verified": "2026-12-04",
+      "source": "https://telegram.org/faq",
+      "confirmed": true,
+      "note": "4 GB with Telegram Premium."
+    },
+    "slack": {
+      "label": "Slack",
+      "limits": {
+        "default": "1 GB"
+      },
+      "verified": "2026-12-04",
+      "source": "https://slack.com/help/articles/201330736-Add-files-to-Slack",
+      "confirmed": true
+    },
+    "imessage": {
+      "label": "iMessage",
+      "limits": {
+        "default": "100 MB"
+      },
+      "verified": "2026-12-04",
+      "source": "https://support.apple.com/guide/iphone/send-and-receive-photos-videos-and-audio-iph3d039f23/ios",
+      "confirmed": false,
+      "note": "Apple publishes no number. Its help page only says the carrier may set limits. 100 MB is the figure users commonly report."
+    },
+    "x": {
+      "label": "X (Twitter)",
+      "limits": {
+        "default": "512 MB",
+        "image": "5 MB"
+      },
+      "max_seconds": 140,
+      "verified": "2026-12-04",
+      "source": "https://help.x.com/en/using-x/x-videos",
+      "confirmed": true,
+      "note": "Free accounts: videos up to 512 MB and 140 seconds. Images up to 5 MB (https://help.x.com/en/using-x/posting-gifs-and-pictures). Premium allows much larger videos. The help pages refuse automated readers (HTTP 403) and were read in a normal browser."
+    },
+    "instagram": {
+      "label": "Instagram",
+      "limits": {
+        "default": "300 MB",
+        "image": "8 MB"
+      },
+      "max_seconds": 900,
+      "verified": "2026-12-04",
+      "source": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+      "confirmed": false,
+      "note": "Instagram's help pages give no file size for uploads from the app, only a 20 minute maximum length for Reels. These figures are Meta's published limits for posting through its API (Reels 300 MB and 15 minutes, images 8 MB), used here as a safe target."
+    }
+  },
+  "aliases": {
+    "gmail": "email",
+    "outlook": "email",
+    "yahoo": "email",
+    "mail": "email",
+    "twitter": "x",
+    "insta": "instagram",
+    "ig": "instagram",
+    "reels": "instagram",
+    "wa": "whatsapp",
+    "tg": "telegram",
+    "nitro": "discord-nitro",
+    "nitro-basic": "discord-nitro-basic",
+    "icloud-mail": "icloud"
+  }
+}
